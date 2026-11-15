@@ -1,0 +1,56 @@
+﻿@using APP.Models
+@model DirectorResponse
+
+@{
+    ViewData["Title"] = "Delete Director";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+    <h3>Are you sure you want to delete this director?</h3>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IsRetiredR)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.IsRetiredR
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MovieCountR)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.MovieCountR
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MovieNamesR)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.MovieNamesR
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

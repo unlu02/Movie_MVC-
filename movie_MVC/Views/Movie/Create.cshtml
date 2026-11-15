@@ -1,0 +1,73 @@
+﻿@using APP.Models
+@model MovieRequest
+
+@{
+    ViewData["Title"] = "Create Movie";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post" autocomplete="off">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReleaseDate" class="form-label"></label>
+                    <input asp-for="ReleaseDate" class="form-control"
+                           type="date" />
+                    <span asp-validation-for="ReleaseDate"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TotalRevenue" class="form-label"></label>
+                    <input asp-for="TotalRevenue" class="form-control" />
+                    <span asp-validation-for="TotalRevenue"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DirectorId" class="form-label"></label>
+                    <select asp-for="DirectorId" class="form-select" asp-items="ViewBag.DirectorId">
+                        <option value="">-- Select Director --</option>
+                    </select>
+                    <span asp-validation-for="DirectorId"
+                          class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="GenreIds" class="form-label"></label>
+                    <select multiple asp-for="GenreIds" class="form-select"
+                            asp-items="ViewBag.GenreIds"></select>
+                    <span asp-validation-for="GenreIds" class="text-danger"></span>
+                </div>
+
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">
+                        Create
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Back to List
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,87 @@
+﻿
+@using APP.Models
+@model UserResponse
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<div class="container">
+    <h1>User Details</h1>
+    <hr />
+
+    @if (Model != null)
+    {
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info">
+                @TempData["Message"]
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">@Model.UserName</h5>
+            </div>
+
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Username</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.UserName)</dd>
+
+                    <dt class="col-sm-4">Full Name</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.FullNameR)</dd>
+
+                    <dt class="col-sm-4">Gender</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.GenderR)</dd>
+
+                    <dt class="col-sm-4">Birth Date</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.BirthDateR)</dd>
+
+                    <dt class="col-sm-4">Registration Date</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RegistrationDateR)</dd>
+
+                    <dt class="col-sm-4">Score</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.ScoreR)</dd>
+
+                    <dt class="col-sm-4">Online Status</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.IsOnlineR)</dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.StatusTitleR)</dd>
+
+                    <dt class="col-sm-4">Roles</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.RoleNamesR)</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Delete"
+               asp-route-id="@Model.Id"
+               class="btn btn-danger">
+                Delete
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to List
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            User information could not be found.
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to List
+        </a>
+    }
+</div>

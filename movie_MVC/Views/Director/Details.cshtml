@@ -1,0 +1,70 @@
+﻿@using APP.Models
+@model DirectorResponse
+
+@{
+    ViewData["Title"] = "Director Details";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IsRetiredR)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.IsRetiredR
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MovieCountR)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.MovieCountR
+        </dd>
+    </dl>
+
+    @if (Model.MoviesR.Any())
+    {
+        <h4>@Html.DisplayNameFor(model => model.MoviesR)</h4>
+        <table class="table table-striped">
+            <thead class="table-secondary">
+                <tr>
+                    <th>Movie Name</th>
+                    <th>Release Date</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var movie in Model.MoviesR)
+                {
+                    <tr>
+                        <td>@movie.Name</td>
+                        <td>@movie.ReleaseDate?.ToShortDateString()</td>
+                        <td>@movie.TotalRevenue.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-action="Edit" asp-route-id="@Model.Id"
+       class="btn btn-warning">Edit</a>
+
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

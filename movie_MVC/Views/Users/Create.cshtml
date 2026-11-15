@@ -1,0 +1,97 @@
+﻿@using APP.Domain
+@using APP.Models
+
+@model UserRequest
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<div class="container">
+    <h1>Create User</h1>
+    <hr />
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Message"]
+        </div>
+    }
+
+    <form asp-action="Create" method="post" autocomplete="off">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label"></label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label"></label>
+            <select asp-for="Gender" class="form-select">
+                <option value="@((int)Genders.Woman)">@Genders.Woman</option>
+                <option value="@((int)Genders.Man)">@Genders.Man</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="BirthDate" class="form-label"></label>
+            <input asp-for="BirthDate" type="date" class="form-control" />
+            <span asp-validation-for="BirthDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Score" class="form-label"></label>
+            <input asp-for="Score" class="form-control" />
+            <span asp-validation-for="Score" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StatusId" class="form-label"></label>
+            <select asp-for="StatusId" class="form-select"
+                    asp-items="ViewBag.StatusId">
+                <option value="">-- Select Status --</option>
+            </select>
+            <span asp-validation-for="StatusId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="RoleIds" class="form-label"></label>
+            <select multiple asp-for="RoleIds" class="form-select"
+                    asp-items="ViewBag.RoleIds"></select>
+            <span asp-validation-for="RoleIds" class="text-danger"></span>
+        </div>
+
+        <hr />
+
+        <button type="submit" class="btn btn-primary">Create User</button>
+        <button type="reset" class="btn btn-outline-secondary">Reset</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
