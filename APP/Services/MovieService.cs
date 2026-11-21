@@ -15,10 +15,13 @@ namespace APP.Services
         {
         }
 
-        
+
         protected override IQueryable<Movie> DbQuery()
         {
-            return base.DbQuery().Include(m => m.MovieGenres);
+            return base.DbQuery()
+                .Include(m => m.Director)
+                .Include(m => m.MovieGenres)
+                .ThenInclude(mg => mg.Genre);
         }
 
         public IQueryable<MovieResponse> Query()

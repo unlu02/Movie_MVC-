@@ -16,6 +16,12 @@ namespace APP.Services
         public GenreService(Db db) : base(db)
         {
         }
+        protected override IQueryable<Genre> DbQuery()
+        {
+            return base.DbQuery()
+                .Include(g => g.MovieGenres)
+                .ThenInclude(mg => mg.Movie);
+        }
 
         public CommandResponse Add(GenreRequest request)
         {

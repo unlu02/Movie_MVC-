@@ -16,6 +16,12 @@ namespace APP.Services
         public DirectorService(Db db) : base(db)
         {
         }
+        protected override IQueryable<Director> DbQuery()
+        {
+            return base.DbQuery()
+                .Include(d => d.Movies);
+        }
+
 
         public CommandResponse Add(DirectorRequest request)
         {
