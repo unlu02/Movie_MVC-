@@ -4,10 +4,12 @@
 using APP.Models;
 using CORE.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using System.Linq;
 
 namespace MVC.Controllers
 {
+    [Authorize]
     public class GenreController : Controller
     {
         private readonly IService<GenreRequest, GenreResponse> _genreService;
@@ -46,6 +48,7 @@ namespace MVC.Controllers
         }
 
         // GET: Genre/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
@@ -54,6 +57,7 @@ namespace MVC.Controllers
         // POST: Genre/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create(GenreRequest genre)
         {
             if (ModelState.IsValid)
@@ -76,6 +80,7 @@ namespace MVC.Controllers
         }
 
         // GET: Genre/Edit/5
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var item = _genreService.Edit(id);
@@ -92,6 +97,7 @@ namespace MVC.Controllers
         // POST: Genre/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(GenreRequest genre)
         {
             if (ModelState.IsValid)
@@ -114,6 +120,7 @@ namespace MVC.Controllers
         }
 
         // GET: Genre/Delete/5
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var item = _genreService.Query()
@@ -132,6 +139,7 @@ namespace MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             var response = _genreService.Remove(id);

@@ -2,9 +2,11 @@
 using APP.Models;
 using CORE.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace movie_MVC.Controllers
 {
+    [Authorize]
     public class DirectorController : Controller
     {
         private readonly IService<DirectorRequest, DirectorResponse> _directorService;
@@ -23,12 +25,14 @@ namespace movie_MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create(DirectorRequest request)
         {
             if (!ModelState.IsValid)
@@ -46,6 +50,7 @@ namespace movie_MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var request = _directorService.Edit(id);
@@ -57,6 +62,7 @@ namespace movie_MVC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(DirectorRequest request)
         {
             if (!ModelState.IsValid)
@@ -86,6 +92,7 @@ namespace movie_MVC.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var director = _directorService.Query()
@@ -99,6 +106,7 @@ namespace movie_MVC.Controllers
 
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             var result = _directorService.Remove(id);

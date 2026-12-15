@@ -4,14 +4,16 @@ using CORE.Services;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 // Generated from Custom MVC Template.
 
 namespace MVC.Controllers
 {
-    
+
     // Only authenticated users with role Admin can execute all
     // of the actions of this controller.
+    [Authorize(Roles = "Admin")]
     public class RolesController : Controller
     {
         // Service injections:

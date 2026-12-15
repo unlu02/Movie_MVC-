@@ -4,11 +4,13 @@
 using APP.Models;
 using CORE.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Linq;
 
 namespace movie_MVC.Controllers
 {
+    [Authorize]
     public class MovieController : Controller
     {
         private readonly IService<MovieRequest, MovieResponse> _movieService;
@@ -65,6 +67,7 @@ namespace movie_MVC.Controllers
         }
 
         // GET: Movie/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             SetViewData();
@@ -74,6 +77,7 @@ namespace movie_MVC.Controllers
         // POST: Movie/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create(MovieRequest movie)
         {
             if (ModelState.IsValid)
@@ -97,6 +101,7 @@ namespace movie_MVC.Controllers
         }
 
         // GET: Movie/Edit/5
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var item = _movieService.Edit(id);
@@ -114,6 +119,7 @@ namespace movie_MVC.Controllers
         // POST: Movie/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(MovieRequest movie)
         {
             if (ModelState.IsValid)
@@ -137,6 +143,7 @@ namespace movie_MVC.Controllers
         }
 
         // GET: Movie/Delete/5
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var item = _movieService.Query()
@@ -155,6 +162,7 @@ namespace movie_MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             var response = _movieService.Remove(id);

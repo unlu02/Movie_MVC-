@@ -28,7 +28,11 @@
                 </div>
 
                 <div class="col-2 text-end">
-                    <a asp-action="Create">Create</a>
+                    @* Only users in Admin role can create. *@
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Create">Create</a>
+                    }
                 </div>
             </div>
 
@@ -83,12 +87,22 @@
                             <td class="text-end w-25">
                                 <a asp-action="Details"
                                    asp-route-id="@item.Id">Details</a>
+                                @* Only users in Admin role can edit and delete. *@
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <text>&nbsp;|&nbsp;</text>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id">Edit</a>
+                                    <text>&nbsp;|&nbsp;</text>
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id">Delete</a>
+                                }
                                 &nbsp;|&nbsp;
-                                <a asp-action="Edit"
-                                   asp-route-id="@item.Id">Edit</a>
-                                &nbsp;|&nbsp;
-                                <a asp-action="Delete"
-                                   asp-route-id="@item.Id">Delete</a>
+                                @* Any authenticated user can add the movie to the watchlist (session). *@
+                                <form asp-controller="MovieSession" asp-action="Add" method="post" class="d-inline">
+                                    <input type="hidden" name="movieId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-link p-0 align-baseline">+ Watchlist</button>
+                                </form>
                             </td>
                         </tr>
                     }

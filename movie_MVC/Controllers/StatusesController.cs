@@ -5,9 +5,10 @@ using APP.Models;
 using CORE.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-
+using Microsoft.AspNetCore.Authorization;
 namespace MVC.Controllers
 {
+    [Authorize]
     public class StatusesController : Controller
     {
         private readonly IService<StatusRequest, StatusResponse> _statusService;
@@ -29,6 +30,7 @@ namespace MVC.Controllers
         }
 
         // GET: Statuses
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var list = _statusService.List();
@@ -50,6 +52,8 @@ namespace MVC.Controllers
         }
 
         // GET: Statuses/Create
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             SetViewData();
@@ -59,6 +63,8 @@ namespace MVC.Controllers
         // POST: Statuses/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+
         public IActionResult Create(StatusRequest status)
         {
             if (ModelState.IsValid)
@@ -82,6 +88,8 @@ namespace MVC.Controllers
         }
 
         // GET: Statuses/Edit/5
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var item = _statusService.Edit(id);
@@ -99,6 +107,7 @@ namespace MVC.Controllers
         // POST: Statuses/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(StatusRequest status)
         {
             if (ModelState.IsValid)
@@ -122,6 +131,9 @@ namespace MVC.Controllers
         }
 
         // GET: Statuses/Delete/5
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public IActionResult Delete(int id)
         {
             var item = _statusService.Single(id);
@@ -139,6 +151,7 @@ namespace MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             var response = _statusService.Remove(id);

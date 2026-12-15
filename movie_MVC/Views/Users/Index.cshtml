@@ -1,5 +1,4 @@
-﻿
-@using APP.Models
+﻿@using APP.Models
 @model IEnumerable<UserResponse>
 
 @{
@@ -22,9 +21,12 @@
             <strong>@(Model?.Count() ?? 0) record(s) found.</strong>
         </div>
         <div class="col-2 text-end">
-            <a asp-action="Create" class="btn btn-primary">
-                Create New User
-            </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create" class="btn btn-primary">
+                    Create New User
+                </a>
+            }
         </div>
     </div>
 
@@ -62,23 +64,34 @@
                             <td>@Html.DisplayFor(model => item.RoleNamesR)</td>
 
                             <td class="text-end text-nowrap">
-                                <a asp-action="Details"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-info">
-                                    Details
-                                </a>
+                                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                                {
+                                    <a asp-action="Add" asp-controller="UserSession"
+                                       asp-route-userId="@item.Id">
+                                        Add to Temp Users
+                                    </a>
+                                    @:&nbsp;|&nbsp;
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-info">
+                                        Details
+                                    </a>
+                                }
 
-                                <a asp-action="Edit"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-warning">
-                                    Edit
-                                </a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-warning">
+                                        Edit
+                                    </a>
 
-                                <a asp-action="Delete"
-                                   asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                }
                             </td>
                         </tr>
                     }
