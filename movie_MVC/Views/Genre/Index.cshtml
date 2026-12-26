@@ -37,10 +37,13 @@
                 <td>@item.MovieNamesR</td>
                 <td class="text-end w-25">
                     <a asp-action="Details" asp-route-id="@item.Id">Details</a>
-                    &nbsp;|&nbsp;
-                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                    &nbsp;|&nbsp;
-                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <text>&nbsp;|&nbsp;</text>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <text>&nbsp;|&nbsp;</text>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
                 </td>
             </tr>
         }

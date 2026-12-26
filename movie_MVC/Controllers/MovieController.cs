@@ -45,6 +45,7 @@ namespace movie_MVC.Controllers
         }
 
         // GET: Movie
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var list = _movieService.Query().ToList();
@@ -52,6 +53,7 @@ namespace movie_MVC.Controllers
         }
 
         // GET: Movie/Details/5
+        [AllowAnonymous]
         public IActionResult Details(int id)
         {
             var item = _movieService.Query()

@@ -99,10 +99,14 @@
                                 }
                                 &nbsp;|&nbsp;
                                 @* Any authenticated user can add the movie to the watchlist (session). *@
-                                <form asp-controller="MovieSession" asp-action="Add" method="post" class="d-inline">
-                                    <input type="hidden" name="movieId" value="@item.Id" />
-                                    <button type="submit" class="btn btn-link p-0 align-baseline">+ Watchlist</button>
-                                </form>
+                                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                                {
+                                    <text>&nbsp;|&nbsp;</text>
+                                    <form asp-controller="MovieSession" asp-action="Add" method="post" class="d-inline">
+                                        <input type="hidden" name="movieId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-link p-0 align-baseline">+ Watchlist</button>
+                                    </form>
+                                }
                             </td>
                         </tr>
                     }

@@ -22,6 +22,10 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-controller="Statuses" asp-action="Index">Statuses</a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Movie" asp-action="Index">Movies</a>
+                        </li>
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
@@ -30,9 +34,7 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Genre" asp-action="Index">Genres</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Movie" asp-action="Index">Movies</a>
-                            </li>
+                            
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Users" asp-action="Index">Users</a>
                             </li>
